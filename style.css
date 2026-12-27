@@ -30,7 +30,8 @@ img,svg{display:block;max-width:100%}
 .button,.text-btn,.tel{font-weight:700;font-size:15px;line-height:1.35;transition:color .35s,background .35s,border-color .35s}
 .button{min-height:58px;padding:12px 32px;border:1px solid transparent;border-radius:100px;position:relative;isolation:isolate;overflow:hidden;text-align:center;transition:box-shadow .4s,transform .35s var(--ease),background-color .35s,border-color .35s;letter-spacing:-.02em}
 .button::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(112deg,transparent 30%,#fff5 50%,transparent 70%);transform:translateX(-105%);transition:transform .75s var(--ease)}
-.primary,.filled{color:#0a322d;background:linear-gradient(165deg,#e1f4d8 0%,#c6ebc6 44%,#a7d8b8);border-color:#e4ffdc90;box-shadow:inset 0 1px 1px #fff9,inset 0 -2px 3px #47846342,0 6px 20px #021d1a26}
+.primary{color:#0a322d;background:linear-gradient(165deg,#e1f4d8 0%,#c6ebc6 44%,#a7d8b8);border-color:#e4ffdc90;box-shadow:inset 0 1px 1px #fff9,inset 0 -2px 3px #47846342,0 6px 20px #021d1a26}
+.enquiry{color:#0a322d;background:linear-gradient(155deg,#bff1a4,#99e09a 58%,#83d397);border-color:#76bf83;box-shadow:inset 0 1px 1px #fffd,inset 0 -2px 3px #46865b24,0 6px 16px #2c834631}
 .filled{color:#fff;background:linear-gradient(155deg,#286356,#13453f 65%,#103935);border-color:#153e37;box-shadow:inset 0 1px 1px #ffffff38,0 6px 16px #0e373423}
 .glass{color:#fff;background:linear-gradient(155deg,#ffffff22,#ffffff08),#0a302c55;border-color:#ffffff69;box-shadow:inset 0 1px 1px #fff3,0 5px 16px #071c1c19;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .compact{min-height:46px;font-size:14px;padding:10px 24px}
@@ -38,6 +39,7 @@ img,svg{display:block;max-width:100%}
 @media(hover:hover){
   .button:hover{transform:translateY(-2px);box-shadow:inset 0 1px 1px #fff8,0 9px 28px #021e1b40}
   .primary:hover{box-shadow:inset 0 1px 1px #fff9,0 7px 26px #a0ffbb40}
+  .enquiry:hover{border-color:#58aa71;box-shadow:inset 0 1px 1px #fffd,0 9px 22px #2c834645}
   .glass:hover{background-color:#ffffff22;border-color:#ffffffaa}
   .button:hover::before{transform:translateX(105%)}
 }
@@ -231,7 +233,7 @@ dialog a{overflow-wrap:anywhere}
   .hero-actions .primary{min-width:0}
   .gallery-controls{padding-bottom:22px;gap:6px}
   .gallery-controls button{font-size:13px}
-  .filled{padding-inline:26px}
+  .filled,.enquiry{padding-inline:26px}
  .clients-row{padding:28px 0 32px;gap:24px}
  .clients h2{font-size:11px}
  .client-list,.partners{display:flex;flex-wrap:wrap;justify-content:center;gap:25px 6%}
