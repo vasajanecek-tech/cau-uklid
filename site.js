@@ -4,7 +4,6 @@
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const canAnimate = () => window.gsap && !motion.matches;
-  const count = n => String(n).padStart(2, '0');
 
   const header = $('#header');
   const menuButton = $('.menu-btn');
@@ -32,23 +31,51 @@
   setHeader();
 
   const scenes = all('.scenes img');
+  const sceneButtons = all('.gallery-controls button');
   let active = 0;
-  function switchPhoto(dir) {
-    active = (active + dir + scenes.length) % scenes.length;
-    const photo = scenes[active];
-    $('#current').textContent = count(active + 1);
-    $('#scene-title').textContent = ['Úklid kanceláří', 'Úklid bytových domů', 'Mytí oken a skel'][active];
-    $('.meter i').style.transform = 'translateX(' + active * 100 + '%)';
+  function showScene(index) {
+    const next = (index + scenes.length) % scenes.length;
+    if (next === active) return;
+    active = next;
+    sceneButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === active)));
     if (canAnimate()) {
-      gsap.to(scenes, {opacity: i => i === active ? 1 : 0, duration: .8, overwrite: 'auto', ease: 'power2.inOut'});
-      gsap.fromTo(photo, {scale: 1.035}, {scale: 1, duration: 1.45, ease: 'power2.out', overwrite: 'auto'});
-      gsap.fromTo('#scene-title', {opacity: 0, y: 6}, {opacity: 1, y: 0, duration: .48, overwrite: true});
+      gsap.to(scenes, { opacity: i => i === active ? 1 : 0, duration: .8, overwrite: 'auto', ease: 'power2.inOut' });
+      gsap.fromTo(scenes[active], { scale: 1.035 }, { scale: 1, duration: 1.45, ease: 'power2.out', overwrite: 'auto' });
     } else {
-      scenes.forEach((img, i) => img.style.opacity = i === active ? '1' : '0');
+      scenes.forEach((img, i) => { img.style.opacity = i === active ? 1 : 0; });
     }
   }
-  $('.gallery-controls .prev').addEventListener('click', () => switchPhoto(-1));
-  $('.gallery-controls .next').addEventListener('click', () => switchPhoto(1));
+  sceneButtons.forEach((button, i) => {
+    button.addEventListener('click', () => showScene(i));
+    button.addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      showScene(i + (e.key === 'ArrowRight' ? 1 : -1));
+      sceneButtons[active].focus({ preventScroll: true });
+    });
+  });
+  let swipeStart;
+  const hero = $('#uvod');
+  hero.addEventListener('touchstart', e => {
+    swipeStart = e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive: true });
+  hero.addEventListener('touchend', e => {
+    if (!swipeStart) return;
+    const dx = e.changedTouches[0].clientX - swipeStart.clientX;
+    const dy = e.changedTouches[0].clientY - swipeStart.clientY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > 1.6 * Math.abs(dy)) showScene(active + (dx < 0 ? 1 : -1));
+    swipeStart = null;
+  }, { passive: true });
+
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  all('.quotes figure').forEach(card => {
+    card.addEventListener('pointermove', event => {
+      if (motion.matches || !hover.matches) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--x', (event.clientX - rect.left) + 'px');
+      card.style.setProperty('--y', (event.clientY - rect.top) + 'px');
+    });
+  });
 
   const form = $('#poptavka');
   const photos = all('.service-photo img');
@@ -63,18 +90,6 @@
     form.elements.sluzba.value = link.dataset.service;
     $('#fallback').hidden = true;
   }));
-  const quotes = all('.quotes figure');
-  let currentQuote = 0;
-  function switchQuote(dir) {
-    currentQuote = (currentQuote + dir + quotes.length) % quotes.length;
-    quotes.forEach((figure, i) => figure.hidden = currentQuote !== i);
-    $('#quote-count').textContent = count(currentQuote + 1) + ' / ' + count(quotes.length);
-    if (canAnimate()) gsap.fromTo(quotes[currentQuote], {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: .5, overwrite: true});
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
-  }
-  $('.quote-buttons .prev').addEventListener('click', () => switchQuote(-1));
-  $('.quote-buttons .next').addEventListener('click', () => switchQuote(1));
-
   all('[data-info]').forEach(button => button.addEventListener('click', () => {
     const open = $('dialog[open]');
     if (open) open.close();

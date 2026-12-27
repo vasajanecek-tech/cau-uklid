@@ -15,15 +15,13 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="assets/gsap.min.js"></script>
   <script defer src="assets/ScrollTrigger.min.js"></script>
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=2"></script>
 </head>
 <body>
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
-    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
     <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h3l2.4 5.3-2.7 2a14 14 0 0 0 6 6l2-2.7L21 16v3a2 2 0 0 1-2 2C10.7 21 3 13.3 3 5a2 2 0 0 1 2-2Z"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="mark" viewBox="0 0 50 58">
@@ -37,7 +35,7 @@
       <svg viewBox="0 0 220 298" aria-hidden="true"><path d="M120 13C86 79 22 133 22 189a98 98 0 0 0 196 0C218 136 153 85 120 13Z"/></svg>
       <img src="assets/logo.png" alt="ČaU – čistota a úklid" fetchpriority="high">
     </div>
-    <button type="button" class="skip-intro">Přeskočit <svg class="ic"><use href="#right"/></svg></button>
+    <button type="button" class="skip-intro">Přeskočit</button>
   </div>
   <header id="header">
     <div class="wrap nav-row">
@@ -48,7 +46,7 @@
       </nav>
       <div class="nav-actions">
         <a class="tel" href="tel:+420704746664"><svg class="ic"><use href="#phone"/></svg>+420 704 746 664</a>
-        <a href="#poptavka" class="button outline">Poptat úklid <svg class="ic"><use href="#up-right"/></svg></a>
+        <a href="#poptavka" class="button primary compact">Poptat úklid</a>
         <button class="menu-btn" aria-expanded="false" aria-label="Otevřít menu" aria-controls="menu"><span></span><span></span></button>
       </div>
     </div>
@@ -62,20 +60,17 @@
       </div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <div class="eyebrow">Úklidové služby v Praze</div>
           <h1 id="titulek"><span>Čistý prostor.</span><em>Klidná mysl.</em></h1>
-          <p>Už od roku 1990 se jako rodinná firma staráme o čistotu kanceláří, bytových domů i veřejných prostor.</p>
+          <p>Jsme rodinná firma. Od roku 1990 pečujeme o čistotu kanceláří, bytových domů a veřejných prostor v Praze.</p>
           <div class="hero-actions">
-            <a href="#poptavka" class="button primary">Poptat úklid <svg class="ic"><use href="#up-right"/></svg></a>
-            <a href="#sluzby" class="text-btn">Naše služby <svg class="ic down"><use href="#right"/></svg></a>
+            <a href="#poptavka" class="button primary">Poptat úklid</a>
+            <a href="#sluzby" class="button glass">Naše služby</a>
           </div>
         </div>
         <div class="gallery-controls" role="group" aria-label="Ukázky služeb">
-          <div class="counter"><span id="current">01</span><span class="meter"><i></i></span><span>03</span></div>
-          <div class="gallery-next"><span aria-live="polite" id="scene-title">Úklid kanceláří</span>
-            <button type="button" class="circle prev" aria-label="Předchozí fotografie"><svg class="ic"><use href="#right"/></svg></button>
-            <button type="button" class="circle next" aria-label="Další fotografie"><svg class="ic"><use href="#right"/></svg></button>
-          </div>
+          <button type="button" aria-pressed="true">Kanceláře</button>
+          <button type="button" aria-pressed="false">Bytové domy</button>
+          <button type="button" aria-pressed="false">Mytí oken</button>
         </div>
       </div>
     </section>
@@ -92,7 +87,6 @@
       </div>
     </section>
     <section class="section wrap" id="sluzby">
-      <div class="eyebrow">Naše služby</div>
       <div class="heading-row reveal">
         <h2>Co pro vás <em>uklidíme?</em></h2>
         <p>Od pravidelné péče po generální úklid. Zajistíme i dodávky čisticích prostředků a hygienických potřeb.</p>
@@ -109,31 +103,31 @@
           <details name="sluzba" open>
             <summary><span class="number">01</span>Kanceláře a firmy<span class="plus"></span></summary>
             <div class="service-body"><p>Pravidelně uklízíme pracovní místa, zasedací místnosti, kuchyňky i toalety. Čas úklidu přizpůsobíme provozu vaší kanceláře.</p>
-              <a href="#poptavka" data-service="Kanceláře a firmy" class="text-btn">Poptat úklid <svg class="ic"><use href="#up-right"/></svg></a>
+              <a href="#poptavka" data-service="Kanceláře a firmy" class="text-btn">Poptat úklid</a>
             </div>
           </details>
           <details name="sluzba">
             <summary><span class="number">02</span>Bytové domy<span class="plus"></span></summary>
             <div class="service-body"><p>Pečujeme o společné prostory od vstupních dveří po poslední patro. Uklidíme chodby, schodiště i výtahy, umyjeme zábradlí a skleněné výplně.</p>
-              <a href="#poptavka" data-service="Bytové domy" class="text-btn">Poptat úklid <svg class="ic"><use href="#up-right"/></svg></a>
+              <a href="#poptavka" data-service="Bytové domy" class="text-btn">Poptat úklid</a>
             </div>
           </details>
           <details name="sluzba">
             <summary><span class="number">03</span>Školy a veřejné budovy<span class="plus"></span></summary>
             <div class="service-body"><p>Ve školách, muzeích i dalších veřejných budovách se soustředíme na vytížené chodby, vstupní haly, sociální zařízení i jednotlivé místnosti.</p>
-              <a href="#poptavka" data-service="Školy a veřejné budovy" class="text-btn">Poptat úklid <svg class="ic"><use href="#up-right"/></svg></a>
+              <a href="#poptavka" data-service="Školy a veřejné budovy" class="text-btn">Poptat úklid</a>
             </div>
           </details>
           <details name="sluzba">
             <summary><span class="number">04</span>Haly, sklady a garáže<span class="plus"></span></summary>
             <div class="service-body"><p>Rozlehlé podlahy čistíme strojově, hůře dostupná místa ručně. Postup volíme podle povrchu a míry znečištění.</p>
-              <a href="#poptavka" data-service="Haly, sklady a garáže" class="text-btn">Poptat úklid <svg class="ic"><use href="#up-right"/></svg></a>
+              <a href="#poptavka" data-service="Haly, sklady a garáže" class="text-btn">Poptat úklid</a>
             </div>
           </details>
           <details name="sluzba">
             <summary><span class="number">05</span>Okna a speciální úklid<span class="plus"></span></summary>
             <div class="service-body"><p>Myjeme okna, prosklené plochy, omyvatelné stěny a obklady. Vyčistíme koberce a ošetříme podlahy podle druhu materiálu.</p>
-              <a href="#poptavka" data-service="Okna a speciální úklid" class="text-btn">Poptat úklid <svg class="ic"><use href="#up-right"/></svg></a>
+              <a href="#poptavka" data-service="Okna a speciální úklid" class="text-btn">Poptat úklid</a>
             </div>
           </details>
         </div>
@@ -142,7 +136,6 @@
     <section id="o-nas" class="dark">
       <div class="wrap story">
         <div class="story-copy reveal">
-          <div class="eyebrow">O rodinné firmě ČaU</div>
           <h2>Tři generace.<br><em>Jedna rodina.</em></h2>
           <p>V naší rodině se zkušenosti s úklidem předávají od roku 1990. Dnes se o pražské kanceláře, domy a veřejné budovy starají už tři generace.</p>
           <p>Každého pracovníka zaškolíme a kvalitu úklidu pravidelně kontrolujeme. Třídíme odpad a při čištění používáme techniku značek Nilfisk, Kärcher a Rowenta.</p>
@@ -152,9 +145,8 @@
       </div>
     </section>
     <section class="wrap section" id="postup">
-      <div class="eyebrow">Jak pracujeme</div>
       <div class="heading-row reveal"><h2>Od poptávky <em>k úklidu</em></h2>
-        <a href="#poptavka" class="button filled">Poptat úklid <svg class="ic"><use href="#up-right"/></svg></a>
+        <a href="#poptavka" class="button filled">Poptat úklid</a>
       </div>
       <div class="steps reveal">
         <article><span>01</span><h3>Řeknete nám, co potřebujete</h3><p>Zavolejte nebo napište. Stačí uvést typ prostor, adresu v Praze a jak často si úklid představujete.</p></article>
@@ -164,17 +156,12 @@
     </section>
     <section id="reference" class="testimonials">
       <div class="wrap section reveal">
-        <h2 class="eyebrow">Reference klientů</h2>
-        <div class="quotes" aria-live="polite">
-          <figure><blockquote>„Oceňuji vstřícnost a komunikaci s celým úklidovým týmem.“</blockquote><figcaption>HELLMA</figcaption></figure>
-          <figure hidden><blockquote>„V čistě uklizeném prostředí se nám příjemně pracuje a oceňují ho i naši klienti.“</blockquote><figcaption>Tým personální agentury</figcaption></figure>
-          <figure hidden><blockquote>„Komunikace probíhá bez problémů, termíny se plní stoprocentně.“</blockquote><figcaption>Klient ČaU</figcaption></figure>
-          <figure hidden><blockquote>„Jsme velice rádi, že jsme našli spolehlivou firmu v našem okolí, která dělá svou práci dobře a je spolehlivá.“</blockquote><figcaption>Klient ČaU</figcaption></figure>
-        </div>
-        <div class="quote-buttons">
-          <button type="button" class="circle prev" aria-label="Předchozí reference"><svg class="ic"><use href="#right"/></svg></button>
-          <span id="quote-count">01 / 04</span>
-          <button type="button" class="circle next" aria-label="Další reference"><svg class="ic"><use href="#right"/></svg></button>
+        <h2>Co říkají <em>naši klienti</em></h2>
+        <div class="quotes">
+          <figure><blockquote>Oceňuji vstřícnost a komunikaci s celým úklidovým týmem.</blockquote><figcaption>HELLMA</figcaption></figure>
+          <figure><blockquote>V čistě uklizeném prostředí se nám příjemně pracuje a oceňují ho i naši klienti.</blockquote><figcaption>Tým personální agentury</figcaption></figure>
+          <figure><blockquote>Komunikace probíhá bez problémů, termíny se plní stoprocentně.</blockquote><figcaption>Klient ČaU</figcaption></figure>
+          <figure><blockquote>Jsme velice rádi, že jsme našli spolehlivou firmu v našem okolí, která dělá svou práci dobře a je spolehlivá.</blockquote><figcaption>Klient ČaU</figcaption></figure>
         </div>
         <div class="partners" aria-label="Další klienti a partneři">
           <img loading="lazy" src="assets/hellma-logo-cz.webp" alt="HELLMA">
@@ -189,7 +176,6 @@
     <section class="dark" id="kontakt">
       <div class="wrap section contact">
         <div class="contact-copy reveal">
-          <div class="eyebrow">Kontakt</div>
           <h2>Domluvme si<br><em>úklid.</em></h2>
           <p>Pošlete nám nezávaznou poptávku nebo zavolejte přímo Kateřině Kroupové. Společně domluvíme prohlídku a připravíme vám nabídku.</p>
           <a href="tel:+420704746664"><svg class="ic"><use href="#phone"/></svg>+420 704 746 664</a>
@@ -206,7 +192,7 @@
             <label class="wide">Podrobnosti (nepovinné)<textarea name="zprava" rows="3" maxlength="450" placeholder="Kde, jak často a jak velký prostor potřebujete uklidit?"></textarea></label>
           </div>
           <p class="fine">Otevře se vaše e-mailová aplikace. V ní můžete zprávu upravit a odeslat. <button data-info="soukromi" type="button">Ochrana osobních údajů</button></p>
-          <button class="button filled" type="submit">Připravit e-mail <svg class="ic"><use href="#up-right"/></svg></button>
+          <button class="button filled" type="submit">Připravit e-mail</button>
           <div id="fallback" hidden role="status">
             <p>E-mail se neotevřel? Zkopírujte zprávu a odešlete ji na <strong>cau.uklid@gmail.com</strong>.</p>
             <textarea aria-label="Text poptávky" rows="5" readonly></textarea>
@@ -222,11 +208,11 @@
         <a class="brand" href="#uvod" aria-label="ČaU, zpět nahoru"><svg><use href="#mark"/></svg><span>ČaU<small>čistota a úklid</small></span></a>
         <p>ČaU - čistota a úklid, s.r.o.<br>Na Chaloupkách 39, 277 16 Všetaty – Přívory</p>
         <p>IČO 07689438<br>Městský soud v Praze, oddíl C, vložka 305185</p>
-        <a class="circle top" href="#uvod" aria-label="Zpět nahoru"><svg class="ic"><use href="#right"/></svg></a>
+        <a class="back-top" href="#uvod">Zpět nahoru</a>
       </div>
       <div class="foot-bottom">
         <span>© ČaU – čistota a úklid</span>
-        <a href="https://vybaveniprouklid.cz/" rel="noopener">Vybavení pro úklid ↗</a>
+        <a href="https://vybaveniprouklid.cz/" rel="noopener">Vybavení pro úklid</a>
         <button data-info="soukromi">Ochrana osobních údajů</button>
         <button data-info="cookies">Cookies</button>
       </div>
